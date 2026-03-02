@@ -1,6 +1,7 @@
 [user]
 	name = Christopher Enytc
 	email = chris@enytc.com
+	signingkey = 
 [color]
 	ui = true
 [push]
@@ -11,13 +12,11 @@
 	c = clone
 	cm = commit -m
 	p = push origin
-	pm = push origin master
+	pm = git push -u origin main
 	co = checkout
 	nb = checkout -b
 	st = status
 	br = branch
-	heroku = push heroku master
-	ghpage = checkout --orphan gh-pages
 	type = cat-file -t
 	dump = cat-file -p
 	undo = reset --soft HEAD~1
@@ -31,5 +30,11 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /opt/1Password/op-ssh-sign
 [commit]
 	gpgsign = true
+[init]
+	defaultBranch = main
